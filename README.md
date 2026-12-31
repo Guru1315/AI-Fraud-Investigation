@@ -81,11 +81,11 @@ The full Surelock Homes system supports Minnesota and additional Illinois counti
 ```bash
 git clone https://github.com/Guru1315/AI-Fraud-Investigation.git
 cd AI-Fraud-Investigation
-pip install streamlit agno requests beautifulsoup4 openai
+pip install -r requirements.txt
 streamlit run fraud_investigation_agent.py
 ```
 
-`requirements.txt` in this repository does not list these packages (see [Notes](#notes)), so install them as shown above. `openai` is included because Agno's OpenRouter model is built on the OpenAI client.
+You need Python 3.10 or newer, because Streamlit no longer supports 3.9. `openai` is in `requirements.txt` because Agno's OpenRouter model is built on the OpenAI client.
 
 ### Settings in the sidebar
 
@@ -102,15 +102,16 @@ Keys are typed into the page and kept in the browser session. They are not saved
 
 ```
 fraud_investigation_agent.py   The whole app: tools, system prompt, Streamlit UI and agent
-requirements.txt               See the note below
+requirements.txt               The packages the app needs
+tests/                         Tests for the app's own logic (no keys or network needed)
+pytest.ini                     Tells pytest where to find the app and the tests
 .github/workflows/             GitHub Actions workflow (lint and pytest)
 README.md                      This file
 ```
 
 ## Notes
 
-- **`requirements.txt` is out of date.** It lists `bolt host` and `google-genai`. The app actually imports `streamlit`, `agno`, `requests` and `beautifulsoup4`. A line like `bolt host` is not a valid requirement, so `pip install -r requirements.txt` is likely to fail. Replace the file with the packages in the install command above.
-- **The GitHub Actions workflow probably fails.** It installs `requirements.txt` and then runs `pytest`, and the repository has no tests. Fixing the requirements and adding at least one test would let it pass.
+- **Tests.** To run them, `pip install pytest`, then `pytest`. The GitHub Actions workflow installs `requirements.txt`, lints the code and runs the same tests on Python 3.10 and 3.11 each time `main` changes.
 - **Slow government site.** The Illinois DCFS site can be slow, so that lookup waits up to 30 seconds; other web requests time out after 10 seconds.
 - **Some public sources are unreliable.** The Secretary of State lookup uses an endpoint that the code notes may return `403` from a CDN firewall. When that happens the tool returns a "blocked" result and points to https://apps.ilsos.gov/corporatellc/ for a manual check, so registration findings may be missing. The DCFS lookup reads a web page, so it can break if that site changes its layout.
 - **Street View images** are shown below the narration after the investigation finishes.
@@ -119,4 +120,4 @@ README.md                      This file
 
 This is a demo built around the open-source [Surelock Homes](https://github.com/oso95/Surelock-Homes) project by its original authors. See that repository for the full system, which is not included here.
 
-`fraud_investigation_agent.py` is an unchanged copy from the [AI Fraud Investigation Agent](https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/advanced_ai_agents/single_agent_apps/ai_fraud_investigation_agent) example, as it was in September 2026, in the open-source [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) collection by Shubham Saboo, which is published under the Apache License 2.0. The author of Surelock Homes added it there. Parts of this README are adapted from that example's README and have been changed. That license covers the app file and those README parts only, and a copy of it is in [`third_party/awesome-llm-apps/LICENSE`](third_party/awesome-llm-apps/LICENSE).
+`fraud_investigation_agent.py` is an unchanged copy from the [AI Fraud Investigation Agent](https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/advanced_ai_agents/single_agent_apps/ai_fraud_investigation_agent) example, as it was in September 2026, in the open-source [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) collection by Shubham Saboo, which is published under the Apache License 2.0. The author of Surelock Homes added it there. Parts of this README are adapted from that example's README and have been changed. The minimum package versions in `requirements.txt` also come from it. That license covers those parts only, and a copy of it is in [`third_party/awesome-llm-apps/LICENSE`](third_party/awesome-llm-apps/LICENSE).
