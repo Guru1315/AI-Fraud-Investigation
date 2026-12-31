@@ -117,6 +117,6 @@ README.md                      This file
 
 ## Credit
 
-This is a demo built around the open-source [Surelock Homes](https://github.com/oso95/Surelock-Homes) project by its original authors. Check that repository for its license and for the full system.
+This is a demo built around the open-source [Surelock Homes](https://github.com/oso95/Surelock-Homes) project by its original authors. See that repository for the full system, which is not included here.
 
-The app code closely follows the [AI Fraud Investigation Agent](https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/advanced_ai_agents/single_agent_apps/ai_fraud_investigation_agent) example in the open-source [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) collection by Shubham Saboo, which is published under the Apache License 2.0.
+`fraud_investigation_agent.py` is an unchanged copy from the [AI Fraud Investigation Agent](https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/advanced_ai_agents/single_agent_apps/ai_fraud_investigation_agent) example, as it was in September 2026, in the open-source [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) collection by Shubham Saboo, which is published under the Apache License 2.0. The author of Surelock Homes added it there. Parts of this README are adapted from that example's README and have been changed. That license covers the app file and those README parts only, and a copy of it is in [`third_party/awesome-llm-apps/LICENSE`](third_party/awesome-llm-apps/LICENSE).
