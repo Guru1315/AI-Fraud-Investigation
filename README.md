@@ -118,3 +118,5 @@ README.md                      This file
 ## Credit
 
 This is a demo built around the open-source [Surelock Homes](https://github.com/oso95/Surelock-Homes) project by its original authors. Check that repository for its license and for the full system.
+
+The app code closely follows the [AI Fraud Investigation Agent](https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/advanced_ai_agents/single_agent_apps/ai_fraud_investigation_agent) example in the open-source [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) collection by Shubham Saboo, which is published under the Apache License 2.0.
